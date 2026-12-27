@@ -138,7 +138,8 @@ summary:hover .card-title { color: var(--accent) }
 .meta .platforms { font-size: inherit; gap: 7px 13px }
 .meta > span:last-child { white-space: nowrap }
 footer { margin: 0 var(--pad); padding: 30px 0 44px; border-top: 1px solid #ffffff26; flex-wrap: wrap; font-size: 14px; color: var(--secondary) }
-footer a:first-child { margin-right: auto }
+footer a:last-child { margin-left: auto }
+.gmail:hover { color: #ff8379 }
 
 /* The native details element is usable even before JavaScript loads. */
 html:has(dialog[open]) { overflow: hidden }
@@ -203,7 +204,6 @@ dialog h2 { font-size: 27px; line-height: 1.3; letter-spacing: -.8px; margin: 5p
   .meta .platforms { gap: 6px 9px }
   .platforms span { gap: 4px }
   footer { gap: 4px; font-size: 13px }
-  footer a:first-child { width: 100% }
   dialog { padding: 18px }
   dialog h2 { font-size: 22px }
 }
@@ -214,9 +214,14 @@ dialog h2 { font-size: 27px; line-height: 1.3; letter-spacing: -.8px; margin: 5p
   .apps .art { aspect-ratio: 1.65 }
   .maps .card-title { font-size: 15px }
 }
+@media (max-width:420px) {
+  .brand { width: 108px }
+  .profile { width: 36px }
+}
 @media (max-width:370px) {
   .brand { width: 96px }
-  .profile { width: 36px }
+  .profile { width: 31px }
+  .gmail svg { width: 19px }
   .profile::before { font-size: 20px }
   .social .language { font-size: 13px; padding-inline: 8px }
 
