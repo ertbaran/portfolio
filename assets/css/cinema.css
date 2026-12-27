@@ -118,9 +118,19 @@ summary::-webkit-details-marker { display: none }
 .art { display: block; position: relative; overflow: hidden; aspect-ratio: 1.62; border-radius: 12px; background: #171b23 }
 .art img { display: block; width: 100%; height: 100%; object-fit: cover }
 .art.square img { object-position: center 25% }
-.art.portrait { background: radial-gradient(ellipse at center,#334364,#171d2d) }
-.art.portrait img,.apps .art img { object-fit: contain }
-.apps .art { background: #151824 }
+.art.portrait::before,.apps .art::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  background: var(--backdrop) center / cover no-repeat;
+  filter: blur(18px) saturate(.28) contrast(.78) brightness(.65);
+  pointer-events: none;
+}
+.art.portrait img,.apps .art img {
+  position: relative;
+  object-fit: contain;
+  background: linear-gradient(90deg,#06081355,transparent 40% 60%,#06081355);
+}
 .card-title { display: flex; justify-content: space-between; gap: 8px; margin: 14px 0 8px; font-size: 20px; line-height: 1.28; font-weight: 650; letter-spacing: -.6px; overflow-wrap: anywhere }
 .card-title::after { content: "↗"; font: 18px Arial; color: var(--secondary) }
 summary:hover .card-title { color: var(--accent) }

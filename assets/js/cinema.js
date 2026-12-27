@@ -225,7 +225,14 @@ for (const slide of slides) {
   connectImage(slide.querySelector('.scene'), document.querySelector(slide.querySelector('.cta').hash));
 }
 for (const article of document.querySelectorAll('.grid article')) {
-  connectImage(article.querySelector('.art img'), article);
+  const image = article.querySelector('.art img');
+  if (image.matches('.portrait img, .apps .art img')) {
+    // Reuse the browser's selected source without bypassing lazy loading.
+    const setBackdrop = () => image.parentElement.style.setProperty('--backdrop', `url("${image.currentSrc}")`);
+    image.addEventListener('load', setBackdrop);
+    if (image.complete && image.naturalWidth) setBackdrop();
+  }
+  connectImage(image, article);
 }
 
 if (typeof dialog.showModal === 'function') {
